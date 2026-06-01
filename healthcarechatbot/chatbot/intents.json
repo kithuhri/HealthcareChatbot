@@ -1,0 +1,59 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "howdy"],
+      "responses": ["Hello! Welcome to HealthCare Chatbot. How can I help you today?", "Hi there! What health-related question can I assist you with?", "Greetings! I'm here to provide health information. What would you like to know?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "farewell", "goodbye chat", "exit"],
+      "responses": ["Take care and stay healthy!", "Goodbye! Remember to stay healthy and follow medical advice.", "Thank you for using HealthCare Chatbot. Have a great day!"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "appreciate it", "thanks a lot", "thank you so much"],
+      "responses": ["You're welcome! Feel free to ask if you need more information.", "Happy to help! Is there anything else you'd like to know?", "My pleasure! Don't hesitate to ask more questions."]
+    },
+    {
+      "tag": "health_tips",
+      "patterns": ["health tips", "tips for health", "how to stay healthy", "healthy lifestyle", "fitness tips", "wellness", "healthy living"],
+      "responses": ["Here are some essential health tips:\n1. Drink 8 glasses of water daily\n2. Exercise regularly (30 mins daily)\n3. Eat a balanced diet\n4. Get adequate sleep (7-8 hours)\n5. Manage stress\n6. Regular health checkups\n7. Avoid smoking and excessive alcohol\n8. Maintain healthy weight"]
+    },
+    {
+      "tag": "disease_info",
+      "patterns": ["tell me about", "information about", "what is", "explain", "disease info"],
+      "responses": ["I can provide information about various diseases. Please specify which disease you'd like to know about."]
+    },
+    {
+      "tag": "symptoms",
+      "patterns": ["symptoms", "i have", "i feel", "i'm experiencing", "sick", "ill", "fever", "headache", "cough", "cold"],
+      "responses": ["I understand you're experiencing some symptoms. Please describe what you're feeling so I can help identify possible conditions."]
+    },
+    {
+      "tag": "bmi_calculator",
+      "patterns": ["bmi", "calculate bmi", "what is my bmi", "body mass index", "check weight"],
+      "responses": ["I can help you calculate your BMI. Please provide your weight (in kg) and height (in cm) to proceed."]
+    },
+    {
+      "tag": "first_aid",
+      "patterns": ["first aid", "emergency", "what to do", "accident", "injury", "bleeding", "burn"],
+      "responses": ["I can provide first aid guidance. Please describe the emergency situation you need help with."]
+    },
+    {
+      "tag": "medicine_reminder",
+      "patterns": ["remind me", "medicine reminder", "set reminder", "take medicine", "medication"],
+      "responses": ["I can help you set a medicine reminder. Please specify the medicine name and reminder time (e.g., 8 AM)."]
+    },
+    {
+      "tag": "faq",
+      "patterns": ["faq", "frequently asked", "questions", "common questions", "help"],
+      "responses": ["Here are some frequently asked questions:\n1. How accurate is this chatbot?\n2. Should I consult a doctor?\n3. How do I save my chat history?\n4. Can I set multiple reminders?\n5. Is my data secure?"]
+    },
+    {
+      "tag": "emergency",
+      "patterns": ["emergency", "call doctor", "ambulance", "urgent", "severe", "critical"],
+      "responses": ["If you're experiencing a medical emergency, please call emergency services (911 in US) or visit the nearest hospital immediately. This chatbot cannot replace professional medical help."]
+    }
+  ]
+}

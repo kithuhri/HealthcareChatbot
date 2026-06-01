@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('chat') }}">
+                <i class="fas fa-hospital"></i> HealthCare Chatbot
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('chat') }}">
+                            <i class="fas fa-comments"></i> Chat
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('reminders') }}">
+                            <i class="fas fa-bell"></i> Reminders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="darkModeToggle" href="javascript:void(0);">
+                            <i class="fas fa-moon"></i> Dark Mode
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> {{ user.name }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-container">
+        <div class="row h-100">
+            <!-- Sidebar -->
+            <div class="col-lg-3 sidebar">
+                <div class="sidebar-header">
+                    <h5>Quick Options</h5>
+                </div>
+                
+                <div class="quick-menu">
+                    <button class="quick-btn" onclick="sendMessage('Tell me about diabetes')">
+                        <i class="fas fa-info-circle"></i> Disease Info
+                    </button>
+                    <button class="quick-btn" onclick="sendMessage('I have fever and headache')">
+                        <i class="fas fa-stethoscope"></i> Symptom Check
+                    </button>
+                    <button class="quick-btn" onclick="sendMessage('Give me health tips')">
+                        <i class="fas fa-heartbeat"></i> Health Tips
+                    </button>
+                    <button class="quick-btn" onclick="showBMICalculator()">
+                        <i class="fas fa-weight"></i> BMI Calculator
+                    </button>
+                    <button class="quick-btn" onclick="sendMessage('First aid for burn')">
+                        <i class="fas fa-first-aid"></i> First Aid
+                    </button>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h6>Information</h6>
+                    <div class="info-box">
+                        <h5>Emergency Contacts</h5>
+                        <p><strong>Emergency:</strong> 911</p>
+                        <p><strong>Poison Control:</strong> 1-800-222-1222</p>
+                        <p><strong>Mental Health Crisis:</strong> 988</p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h6>Common Diseases</h6>
+                    <ul class="disease-list">
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about diabetes')">Diabetes</a></li>
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about hypertension')">Hypertension</a></li>
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about asthma')">Asthma</a></li>
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about flu')">Flu</a></li>
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about covid-19')">COVID-19</a></li>
+                        <li><a href="javascript:void(0)" onclick="sendMessage('Tell me about migraine')">Migraine</a></li>
+                    </ul>
+                </div>
+                
+                <button class="clear-history-btn" onclick="clearChatHistory()">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+            
+            <!-- Chat Area -->
+            <div class="col-lg-9 chat-area">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>👋 Welcome to HealthCare Chatbot! I'm your AI health companion. You can ask me about diseases, check symptoms, get health tips, calculate your BMI, or get first aid guidance.</p>
+                                <p style="font-size: 12px; margin-top: 10px; color: #999;">
+                                    <strong>Disclaimer:</strong> This chatbot provides information only and cannot replace professional medical advice. Always consult a healthcare professional for proper diagnosis and treatment.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BMI Calculator Modal (hidden by default) -->
+                    <div id="bmiCalculator" class="bmi-modal" style="display: none;">
+                        <div class="bmi-content">
+                            <h3><i class="fas fa-calculator"></i> BMI Calculator</h3>
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="bmiWeight" placeholder="Enter weight in kg" step="0.1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="bmiHeight" placeholder="Enter height in cm" step="0.1" min="0">
+                            </div>
+                            <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+                            <button class="btn btn-secondary" onclick="closeBMICalculator()">Close</button>
+                            <div id="bmiResult" style="margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="chat-input-area">
+                        <form onsubmit="sendMessageForm(event)" id="chatForm">
+                            <div class="input-group">
+                                <input 
+                                    type="text" 
+                                    id="userInput" 
+                                    class="form-control chat-input" 
+                                    placeholder="Ask me about health, diseases, symptoms, first aid, or health tips..."
+                                    autocomplete="off"
+                                >
+                                <button class="btn btn-primary send-btn" type="submit" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i> Send
+                                </button>
+                            </div>
+                        </form>
+                        <small class="input-hint">Type your health question and press Enter or click Send</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
